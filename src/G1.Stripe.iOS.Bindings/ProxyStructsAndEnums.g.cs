@@ -1,20 +1,30 @@
+using ObjCRuntime;
+
 namespace Stripe;
 
-public enum TSPSAddressCollectionMode
+// The Swift proxy declares every enum as `@objc public enum X: Int`, i.e. NSInteger (64-bit).
+// [Native] + `: long` makes the managed side match that width. Without it the enums are 32-bit:
+// on Mono the upper half of the register happened to be zero, but on CoreCLR (.NET 11 iOS) it is
+// not, and Swift traps with e.g. "unexpected enum case TSPSAddressCollectionMode(rawValue: 4294967297)".
+
+[Native]
+public enum TSPSAddressCollectionMode : long
 {
     Automatic = 0,
     Never = 1,
     Full = 2
 }
 
-public enum TSPSCollectionMode
+[Native]
+public enum TSPSCollectionMode : long
 {
     Automatic = 0,
     Never = 1,
     Always = 2
 }
 
-public enum TSPSCardBrand
+[Native]
+public enum TSPSCardBrand : long
 {
     Visa = 0,
     Amex = 1,
@@ -26,7 +36,8 @@ public enum TSPSCardBrand
     Unknown = 7
 }
 
-public enum TSPSPaymentMethodType
+[Native]
+public enum TSPSPaymentMethodType : long
 {
     Card = 0,
     CardPresent = 1,
@@ -40,14 +51,16 @@ public enum TSPSPaymentMethodType
     Unknown = 9
 }
 
-public enum TSPSPaymentSheetResult
+[Native]
+public enum TSPSPaymentSheetResult : long
 {
     Completed = 0,
     Canceled = 1,
     Failed = 2
 }
 
-public enum TSPSUserInterfaceStyle
+[Native]
+public enum TSPSUserInterfaceStyle : long
 {
     utomatic = 0,
     lwaysLight = 1,
